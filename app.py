@@ -582,8 +582,7 @@ def main():
         st.markdown("## DataNova Knowledge Hub")
         page = st.radio("Go to", list(PAGES), label_visibility="collapsed", key="page")
         st.divider()
-        st.caption(f"Searches this session: {len(st.session_state['query_history'])}  \n"
-                   f"Documents opened: {len(st.session_state['viewed_ids'])}")
+        counters = st.empty()   # filled after the page runs, so the numbers are current
         if st.button("Reset my session"):
             for key in ("query_history", "viewed_ids", "chat_history", "chat_sources",
                         "open_doc", "last_search", "library_doc"):
@@ -591,7 +590,7 @@ def main():
             st.rerun()
         st.caption("Universidad Tecmilenio · Knowledge Management Systems and Technologies")
 
-    if page != "🏠 Home":
+    if page in ("🔎 Search", "💬 Chatbot"):
         # The search, recommender and chatbot share one embedding model
         try:
             warm_up_models()
@@ -599,6 +598,8 @@ def main():
             st.warning(f"The embedding model could not be loaded ({error}). "
                        "Use the TF-IDF search method meanwhile.")
     PAGES[page]()
+    counters.caption(f"Searches this session: {len(st.session_state['query_history'])}  \n"
+                     f"Documents opened: {len(st.session_state['viewed_ids'])}")
 
 
 main()

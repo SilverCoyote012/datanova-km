@@ -83,7 +83,7 @@ Design decisions:
 - **Platform:** Streamlit Community Cloud, connected to the GitHub repository (`main` branch, file `app.py`), Python 3.12.
 - **Dependencies:** `requirements.txt` installs the CPU-only build of PyTorch (`--extra-index-url https://download.pytorch.org/whl/cpu`), which is much smaller than the default GPU build and fits the free plan. The embedding model (~90 MB) is downloaded on the first start and cached.
 - **Configuration:** `.streamlit/config.toml` sets the theme and disables the file watcher (it produces errors with PyTorch on the platform). No secrets are stored in the repository; the optional chatbot token would go in the app settings.
-- **Public link:** _TBD_.
+- **Public link:** https://datanova-km.streamlit.app
 - **Known limitation:** free apps sleep after a period without visits, so the first visit can take about a minute to wake up.
 
 ## 6. How to reproduce

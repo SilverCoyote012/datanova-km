@@ -267,6 +267,7 @@ def graph_stats(G, top_n=5):
 # ---------------------------------------------------------------------------
 
 NODE_SIZES = {"company": 40, "area": 30, "concept": 20, "doc_type": 18, "document": 8}
+NODE_FONTS = {"company": 26, "area": 22, "concept": 17, "doc_type": 17, "document": 11}
 NODE_SHAPES = {"company": "star", "area": "diamond", "concept": "dot",
                "doc_type": "square", "document": "dot"}
 
@@ -326,7 +327,7 @@ def graph_to_html(G, highlight_ids=None, areas=None, height="680px"):
                 focus.update(undirected.neighbors(node))
 
     net = Network(height=height, width="100%", directed=True, bgcolor="#FFFFFF",
-                  font_color="#222222", cdn_resources="remote")
+                  font_color="#222222", cdn_resources="in_line")
     net.barnes_hut(gravity=-6000, central_gravity=0.25, spring_length=110, spring_strength=0.02)
 
     for node, data in H.nodes(data=True):
@@ -344,6 +345,7 @@ def graph_to_html(G, highlight_ids=None, areas=None, height="680px"):
             shape=NODE_SHAPES[data["type"]],
             size=size,
             borderWidth=3 if (focus is not None and node in focus) else 1,
+            font={"size": NODE_FONTS[data["type"]], "color": "#AAAAAA" if faded else "#222222"},
         )
 
     for source, target, data in H.edges(data=True):
@@ -361,6 +363,6 @@ def graph_to_html(G, highlight_ids=None, areas=None, height="680px"):
                      dashes=dashes, width=max(width, 0.5),
                      label=relation if relation not in STRUCTURAL_RELATIONS + ["similar_to"] else "",
                      arrows="" if relation == "similar_to" else "to",
-                     font={"size": 10, "align": "middle"})
+                     font={"size": 13, "align": "middle"})
 
     return net.generate_html()

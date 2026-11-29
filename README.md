@@ -4,7 +4,7 @@ AI-powered knowledge management prototype for **DataNova Solutions**, a fictiona
 
 Final project of *Knowledge Management Systems and Technologies* (Universidad Tecmilenio). It integrates and expands the Phase I prototype (classification + TF-IDF search) into one deployed application.
 
-**Live app:** _TBD (Streamlit Community Cloud link)_
+**Live app:** https://datanova-km.streamlit.app
 **Repository:** https://github.com/SilverCoyote012/datanova-km
 
 ## Features
