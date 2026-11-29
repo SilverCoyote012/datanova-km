@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+# Secrets (tokens go in the Streamlit Cloud settings, never in the repo)
+.streamlit/secrets.toml

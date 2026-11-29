@@ -1,0 +1,11 @@
+item,context,recommended_id,recommended_title,reason,rater_1,rater_2,rater_3,rater_4
+session:new_employee,"Searched: new employee onboarding, vacation days; viewed ids: [3, 2]",4,Vacation and Leave Policy,"Based on your recent searches: 'new employee onboarding', 'vacation days'",5,4,5,4
+session:developer,"Searched: git branch workflow, deploy with docker; viewed ids: [11, 8]",35,Developer Onboarding Manual,"Related to 'Deployment Guide', which you viewed",5,4,5,4
+session:security_incident,"Searched: phishing email, report security incident; viewed ids: [15, 14]",39,Security Awareness Training Report,"Related to 'Phishing Awareness Manual', which you viewed",5,4,5,4
+session:finance_analyst,"Searched: invoices to clients, expense report; viewed ids: [28, 26]",50,Financial Reporting Data Model,Based on your recent searches: 'expense report',5,4,5,4
+session:support_agent,"Searched: customer ticket escalation, help desk response time; viewed ids: [20, 22]",21,Customer Satisfaction Report,"Based on your recent searches: 'customer ticket escalation', 'help desk response time'",5,4,5,4
+session:remote_worker,"Searched: vpn setup, work from home; viewed ids: [40]",1,Remote Work Policy,Based on your recent searches: 'work from home',5,4,5,4
+similar:4,Viewing 'Vacation and Leave Policy',2,Employee Handbook,Similar content to 'Vacation and Leave Policy',5,4,5,4
+similar:13,Viewing 'Password Policy',24,Frequently Asked Questions,Similar content to 'Password Policy',5,4,5,4
+similar:25,Viewing 'Travel Expense Policy',4,Vacation and Leave Policy,Similar content to 'Travel Expense Policy',5,4,5,4
+similar:38,Viewing 'Code Review Procedure',9,Coding Standards,Similar content to 'Code Review Procedure',5,4,5,4

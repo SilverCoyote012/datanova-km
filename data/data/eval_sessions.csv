@@ -1,0 +1,7 @@
+session,query_history,viewed_ids,expected_ids
+new_employee,new employee onboarding|vacation days,3;2,4;1;31;33
+developer,git branch workflow|deploy with docker,11;8,38;9;36;35;37
+security_incident,phishing email|report security incident,15;14,39;41;16;18;42
+finance_analyst,invoices to clients|expense report,28;26,49;30;27;25;50
+support_agent,customer ticket escalation|help desk response time,20;22,23;43;46;21;24
+remote_worker,vpn setup|work from home,40,1;13;42;17

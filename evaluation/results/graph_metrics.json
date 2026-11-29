@@ -1,0 +1,75 @@
+{
+  "nodes": 74,
+  "edges": 193,
+  "nodes_by_type": {
+    "company": 1,
+    "area": 5,
+    "concept": 13,
+    "doc_type": 5,
+    "document": 50
+  },
+  "edges_by_relation": {
+    "has_area": 5,
+    "deals_with": 13,
+    "described_in": 50,
+    "requires": 2,
+    "feeds": 1,
+    "depends_on": 1,
+    "ensures": 1,
+    "can_generate": 1,
+    "reduces": 1,
+    "integrates_with": 1,
+    "generates": 1,
+    "funds": 1,
+    "is_a": 50,
+    "belongs_to": 50,
+    "similar_to": 15
+  },
+  "connected_components": 1,
+  "density": 0.0715,
+  "most_connected_documents": [
+    {
+      "id": 3,
+      "title": "Onboarding Procedure",
+      "area": "Human Resources",
+      "degree": 5,
+      "degree_centrality": 0.0685
+    },
+    {
+      "id": 19,
+      "title": "Product User Manual",
+      "area": "Customer Support",
+      "degree": 5,
+      "degree_centrality": 0.0685
+    },
+    {
+      "id": 30,
+      "title": "Accounting System Manual",
+      "area": "Finance",
+      "degree": 5,
+      "degree_centrality": 0.0685
+    },
+    {
+      "id": 35,
+      "title": "Developer Onboarding Manual",
+      "area": "Software Development",
+      "degree": 5,
+      "degree_centrality": 0.0685
+    },
+    {
+      "id": 43,
+      "title": "Service Level Agreement Policy",
+      "area": "Customer Support",
+      "degree": 5,
+      "degree_centrality": 0.0685
+    }
+  ],
+  "similarity": {
+    "method": "embedding",
+    "threshold": 0.5,
+    "edges": 15,
+    "cross_area_edges": 3,
+    "documents_with_a_similar_document": 25,
+    "components_of_similarity_graph": 35
+  }
+}

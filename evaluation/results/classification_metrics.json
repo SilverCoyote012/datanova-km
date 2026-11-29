@@ -1,0 +1,461 @@
+{
+  "dataset": {
+    "documents": 50,
+    "per_category": {
+      "Customer Support": 10,
+      "Finance": 10,
+      "Human Resources": 10,
+      "IT Security": 10,
+      "Software Development": 10
+    },
+    "input": "text column only (the category is inferred from the content)"
+  },
+  "evaluation": "Repeated stratified 5-fold cross-validation x 10 (random_state=42)",
+  "phase1_reference": {
+    "documents": 30,
+    "evaluation": "3-fold x 10",
+    "model": "TF-IDF + Naive Bayes (Phase I baseline)",
+    "cv": {
+      "accuracy": {
+        "mean": 0.8667,
+        "std": 0.0943
+      },
+      "precision_macro": {
+        "mean": 0.8571,
+        "std": 0.14
+      },
+      "recall_macro": {
+        "mean": 0.8667,
+        "std": 0.0943
+      },
+      "f1_macro": {
+        "mean": 0.842,
+        "std": 0.1199
+      }
+    }
+  },
+  "models": {
+    "tfidf_nb": {
+      "status": "ok",
+      "description": "TF-IDF + Naive Bayes (Phase I baseline)",
+      "cv": {
+        "accuracy": {
+          "mean": 0.84,
+          "std": 0.1217
+        },
+        "precision_macro": {
+          "mean": 0.8559,
+          "std": 0.1461
+        },
+        "recall_macro": {
+          "mean": 0.84,
+          "std": 0.1217
+        },
+        "f1_macro": {
+          "mean": 0.8235,
+          "std": 0.1374
+        }
+      },
+      "seconds": 0.9
+    },
+    "tfidf_logreg": {
+      "status": "ok",
+      "description": "TF-IDF + Logistic Regression",
+      "cv": {
+        "accuracy": {
+          "mean": 0.886,
+          "std": 0.1077
+        },
+        "precision_macro": {
+          "mean": 0.9076,
+          "std": 0.1083
+        },
+        "recall_macro": {
+          "mean": 0.886,
+          "std": 0.1077
+        },
+        "f1_macro": {
+          "mean": 0.8763,
+          "std": 0.1189
+        }
+      },
+      "seconds": 1.3
+    },
+    "tfidf_svm": {
+      "status": "ok",
+      "description": "TF-IDF + Linear SVM (calibrated)",
+      "cv": {
+        "accuracy": {
+          "mean": 0.878,
+          "std": 0.1025
+        },
+        "precision_macro": {
+          "mean": 0.9016,
+          "std": 0.1077
+        },
+        "recall_macro": {
+          "mean": 0.878,
+          "std": 0.1025
+        },
+        "f1_macro": {
+          "mean": 0.8679,
+          "std": 0.1133
+        }
+      },
+      "seconds": 2.2
+    },
+    "embeddings_logreg": {
+      "status": "ok",
+      "description": "Sentence embeddings (all-MiniLM-L6-v2) + Logistic Regression",
+      "cv": {
+        "accuracy": {
+          "mean": 0.912,
+          "std": 0.0739
+        },
+        "precision_macro": {
+          "mean": 0.9253,
+          "std": 0.0896
+        },
+        "recall_macro": {
+          "mean": 0.912,
+          "std": 0.0739
+        },
+        "f1_macro": {
+          "mean": 0.9033,
+          "std": 0.0849
+        }
+      },
+      "seconds": 29.9
+    }
+  },
+  "best_model": "embeddings_logreg",
+  "best_model_description": "Sentence embeddings (all-MiniLM-L6-v2) + Logistic Regression",
+  "best_tfidf_model": "tfidf_logreg",
+  "detail": {
+    "tfidf_nb": {
+      "per_class": {
+        "Human Resources": {
+          "precision": 0.8039,
+          "recall": 0.82,
+          "f1": 0.8119
+        },
+        "Software Development": {
+          "precision": 0.9853,
+          "recall": 0.67,
+          "f1": 0.7976
+        },
+        "IT Security": {
+          "precision": 0.7642,
+          "recall": 0.81,
+          "f1": 0.7864
+        },
+        "Customer Support": {
+          "precision": 0.7561,
+          "recall": 0.93,
+          "f1": 0.8341
+        },
+        "Finance": {
+          "precision": 0.9703,
+          "recall": 0.98,
+          "f1": 0.9751
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Human Resources",
+          "Software Development",
+          "IT Security",
+          "Customer Support",
+          "Finance"
+        ],
+        "matrix": [
+          [
+            82,
+            1,
+            5,
+            12,
+            0
+          ],
+          [
+            3,
+            67,
+            13,
+            16,
+            1
+          ],
+          [
+            15,
+            0,
+            81,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            5,
+            93,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            98
+          ]
+        ],
+        "note": "rows = actual, columns = predicted; out-of-fold predictions of 10 repetitions x 50 documents"
+      },
+      "mean_confidence": 0.5987,
+      "mean_confidence_correct": 0.6407,
+      "share_predictions_below_50pct_confidence": 0.358,
+      "frequently_misclassified": [
+        {
+          "id": 7,
+          "title": "REST API Documentation",
+          "actual": "Software Development",
+          "most_common_prediction": "IT Security",
+          "errors_out_of_10": 8
+        },
+        {
+          "id": 10,
+          "title": "Sprint 14 Report",
+          "actual": "Software Development",
+          "most_common_prediction": "IT Security",
+          "errors_out_of_10": 5
+        },
+        {
+          "id": 32,
+          "title": "Employee Engagement Survey Report",
+          "actual": "Human Resources",
+          "most_common_prediction": "Customer Support",
+          "errors_out_of_10": 10
+        },
+        {
+          "id": 33,
+          "title": "HR Portal Technical Guide",
+          "actual": "Human Resources",
+          "most_common_prediction": "Customer Support",
+          "errors_out_of_10": 8
+        },
+        {
+          "id": 35,
+          "title": "Developer Onboarding Manual",
+          "actual": "Software Development",
+          "most_common_prediction": "Customer Support",
+          "errors_out_of_10": 7
+        },
+        {
+          "id": 37,
+          "title": "Quarterly Release Report",
+          "actual": "Software Development",
+          "most_common_prediction": "Customer Support",
+          "errors_out_of_10": 9
+        },
+        {
+          "id": 39,
+          "title": "Security Awareness Training Report",
+          "actual": "IT Security",
+          "most_common_prediction": "Human Resources",
+          "errors_out_of_10": 10
+        },
+        {
+          "id": 44,
+          "title": "Customer Onboarding Procedure",
+          "actual": "Customer Support",
+          "most_common_prediction": "IT Security",
+          "errors_out_of_10": 7
+        }
+      ]
+    },
+    "embeddings_logreg": {
+      "per_class": {
+        "Human Resources": {
+          "precision": 0.9691,
+          "recall": 0.94,
+          "f1": 0.9543
+        },
+        "Software Development": {
+          "precision": 0.8736,
+          "recall": 0.76,
+          "f1": 0.8128
+        },
+        "IT Security": {
+          "precision": 0.9259,
+          "recall": 1.0,
+          "f1": 0.9615
+        },
+        "Customer Support": {
+          "precision": 0.8269,
+          "recall": 0.86,
+          "f1": 0.8431
+        },
+        "Finance": {
+          "precision": 0.9615,
+          "recall": 1.0,
+          "f1": 0.9804
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Human Resources",
+          "Software Development",
+          "IT Security",
+          "Customer Support",
+          "Finance"
+        ],
+        "matrix": [
+          [
+            94,
+            1,
+            5,
+            0,
+            0
+          ],
+          [
+            2,
+            76,
+            0,
+            18,
+            4
+          ],
+          [
+            0,
+            0,
+            100,
+            0,
+            0
+          ],
+          [
+            1,
+            10,
+            3,
+            86,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            100
+          ]
+        ],
+        "note": "rows = actual, columns = predicted; out-of-fold predictions of 10 repetitions x 50 documents"
+      },
+      "mean_confidence": 0.6473,
+      "mean_confidence_correct": 0.6693,
+      "share_predictions_below_50pct_confidence": 0.194,
+      "frequently_misclassified": [
+        {
+          "id": 1,
+          "title": "Remote Work Policy",
+          "actual": "Human Resources",
+          "most_common_prediction": "IT Security",
+          "errors_out_of_10": 5
+        },
+        {
+          "id": 7,
+          "title": "REST API Documentation",
+          "actual": "Software Development",
+          "most_common_prediction": "Customer Support",
+          "errors_out_of_10": 10
+        },
+        {
+          "id": 12,
+          "title": "Database Design Document",
+          "actual": "Software Development",
+          "most_common_prediction": "Finance",
+          "errors_out_of_10": 9
+        },
+        {
+          "id": 19,
+          "title": "Product User Manual",
+          "actual": "Customer Support",
+          "most_common_prediction": "Software Development",
+          "errors_out_of_10": 9
+        },
+        {
+          "id": 37,
+          "title": "Quarterly Release Report",
+          "actual": "Software Development",
+          "most_common_prediction": "Customer Support",
+          "errors_out_of_10": 5
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "text": "Employees must change their password every 90 days and use two-factor authentication.",
+      "final": {
+        "category": "IT Security",
+        "confidence": 0.6703
+      },
+      "phase1_model": {
+        "category": "IT Security",
+        "confidence": 0.3707
+      }
+    },
+    {
+      "text": "The customer opened a ticket because the mobile app crashes when uploading photos.",
+      "final": {
+        "category": "Customer Support",
+        "confidence": 0.8033
+      },
+      "phase1_model": {
+        "category": "Customer Support",
+        "confidence": 0.8054
+      }
+    },
+    {
+      "text": "The finance team approved the budget for the next quarter and reviewed the invoices.",
+      "final": {
+        "category": "Finance",
+        "confidence": 0.8682
+      },
+      "phase1_model": {
+        "category": "Finance",
+        "confidence": 0.6944
+      }
+    },
+    {
+      "text": "New developers must create a feature branch and request a code review before merging.",
+      "final": {
+        "category": "Software Development",
+        "confidence": 0.8712
+      },
+      "phase1_model": {
+        "category": "Software Development",
+        "confidence": 0.9456
+      }
+    },
+    {
+      "text": "Staff can request vacation days through the HR portal at least two weeks in advance.",
+      "final": {
+        "category": "Human Resources",
+        "confidence": 0.8767
+      },
+      "phase1_model": {
+        "category": "Human Resources",
+        "confidence": 0.9195
+      }
+    },
+    {
+      "text": "The security team found a virus on a laptop and isolated it from the network.",
+      "final": {
+        "category": "IT Security",
+        "confidence": 0.9054
+      },
+      "phase1_model": {
+        "category": "IT Security",
+        "confidence": 0.6964
+      }
+    }
+  ],
+  "figures": [
+    "classification_model_comparison.png",
+    "classification_confusion_matrix.png"
+  ]
+}

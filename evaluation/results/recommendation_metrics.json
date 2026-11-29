@@ -1,0 +1,307 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "similar_documents": {
+    "documents_evaluated": 50,
+    "top3_same_category": 0.7267,
+    "top3_same_concept": 0.4267,
+    "random_baseline_same_category": 0.1837,
+    "random_baseline_same_concept": 0.0661,
+    "coverage": 0.98,
+    "diversity": 0.6926,
+    "note": "Same category / same concept is only a proxy: a good recommendation can come from another area (e.g. the FAQ for the Password Policy)."
+  },
+  "recommend_from_history": {
+    "sessions": 6,
+    "mean_precision_at_5": 0.6667,
+    "mean_recall_at_5": 0.7167,
+    "viewed_documents_recommended": 0,
+    "per_session": [
+      {
+        "session": "new_employee",
+        "query_history": [
+          "new employee onboarding",
+          "vacation days"
+        ],
+        "viewed_ids": [
+          3,
+          2
+        ],
+        "expected_ids": [
+          4,
+          1,
+          31,
+          33
+        ],
+        "recommended_ids": [
+          4,
+          44,
+          1,
+          31,
+          5
+        ],
+        "recommended_titles": [
+          "Vacation and Leave Policy",
+          "Customer Onboarding Procedure",
+          "Remote Work Policy",
+          "Internal Training Program Manual",
+          "Annual Training Report"
+        ],
+        "reasons": [
+          "Based on your recent searches: 'new employee onboarding', 'vacation days'",
+          "Related to 'Onboarding Procedure', which you viewed",
+          "Related to 'Employee Handbook', which you viewed",
+          "Related to 'Employee Handbook', which you viewed",
+          "Related to 'Onboarding Procedure', which you viewed"
+        ],
+        "hits": [
+          1,
+          4,
+          31
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.75
+      },
+      {
+        "session": "developer",
+        "query_history": [
+          "git branch workflow",
+          "deploy with docker"
+        ],
+        "viewed_ids": [
+          11,
+          8
+        ],
+        "expected_ids": [
+          38,
+          9,
+          36,
+          35,
+          37
+        ],
+        "recommended_ids": [
+          35,
+          36,
+          38,
+          37,
+          3
+        ],
+        "recommended_titles": [
+          "Developer Onboarding Manual",
+          "Software Testing Policy",
+          "Code Review Procedure",
+          "Quarterly Release Report",
+          "Onboarding Procedure"
+        ],
+        "reasons": [
+          "Related to 'Deployment Guide', which you viewed",
+          "Related to 'Deployment Guide', which you viewed",
+          "Related to 'Git Branching Procedure', which you viewed",
+          "Related to 'Deployment Guide', which you viewed",
+          "Related to 'Deployment Guide', which you viewed"
+        ],
+        "hits": [
+          35,
+          36,
+          37,
+          38
+        ],
+        "precision_at_5": 0.8,
+        "recall_at_5": 0.8
+      },
+      {
+        "session": "security_incident",
+        "query_history": [
+          "phishing email",
+          "report security incident"
+        ],
+        "viewed_ids": [
+          15,
+          14
+        ],
+        "expected_ids": [
+          39,
+          41,
+          16,
+          18,
+          42
+        ],
+        "recommended_ids": [
+          39,
+          16,
+          42,
+          18,
+          24
+        ],
+        "recommended_titles": [
+          "Security Awareness Training Report",
+          "Quarterly Security Audit Report",
+          "Device Security Manual",
+          "Backup and Recovery Procedure",
+          "Frequently Asked Questions"
+        ],
+        "reasons": [
+          "Related to 'Phishing Awareness Manual', which you viewed",
+          "Based on your recent searches: 'report security incident'",
+          "Based on your recent searches: 'report security incident'",
+          "Related to 'Incident Response Procedure', which you viewed",
+          "Related to 'Phishing Awareness Manual', which you viewed"
+        ],
+        "hits": [
+          16,
+          18,
+          39,
+          42
+        ],
+        "precision_at_5": 0.8,
+        "recall_at_5": 0.8
+      },
+      {
+        "session": "finance_analyst",
+        "query_history": [
+          "invoices to clients",
+          "expense report"
+        ],
+        "viewed_ids": [
+          28,
+          26
+        ],
+        "expected_ids": [
+          49,
+          30,
+          27,
+          25,
+          50
+        ],
+        "recommended_ids": [
+          50,
+          49,
+          47,
+          29,
+          25
+        ],
+        "recommended_titles": [
+          "Financial Reporting Data Model",
+          "Billing System Technical Documentation",
+          "Payroll Procedure",
+          "Purchase Approval Policy",
+          "Travel Expense Policy"
+        ],
+        "reasons": [
+          "Based on your recent searches: 'expense report'",
+          "Related to 'Invoicing Procedure', which you viewed",
+          "Related to 'Monthly Expense Report', which you viewed",
+          "Related to 'Monthly Expense Report', which you viewed",
+          "Based on your recent searches: 'expense report'"
+        ],
+        "hits": [
+          25,
+          49,
+          50
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.6
+      },
+      {
+        "session": "support_agent",
+        "query_history": [
+          "customer ticket escalation",
+          "help desk response time"
+        ],
+        "viewed_ids": [
+          20,
+          22
+        ],
+        "expected_ids": [
+          23,
+          43,
+          46,
+          21,
+          24
+        ],
+        "recommended_ids": [
+          21,
+          23,
+          46,
+          14,
+          44
+        ],
+        "recommended_titles": [
+          "Customer Satisfaction Report",
+          "Customer Service Policy",
+          "Ticket System Technical Guide",
+          "Incident Response Procedure",
+          "Customer Onboarding Procedure"
+        ],
+        "reasons": [
+          "Based on your recent searches: 'customer ticket escalation', 'help desk response time'",
+          "Related to 'Help Desk Manual', which you viewed",
+          "Based on your recent searches: 'customer ticket escalation'",
+          "Related to 'Help Desk Manual', which you viewed",
+          "Related to 'Help Desk Manual', which you viewed"
+        ],
+        "hits": [
+          21,
+          23,
+          46
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.6
+      },
+      {
+        "session": "remote_worker",
+        "query_history": [
+          "vpn setup",
+          "work from home"
+        ],
+        "viewed_ids": [
+          40
+        ],
+        "expected_ids": [
+          1,
+          13,
+          42,
+          17
+        ],
+        "recommended_ids": [
+          1,
+          41,
+          17,
+          13,
+          31
+        ],
+        "recommended_titles": [
+          "Remote Work Policy",
+          "Network and Firewall Architecture",
+          "Access Control Policy",
+          "Password Policy",
+          "Internal Training Program Manual"
+        ],
+        "reasons": [
+          "Based on your recent searches: 'work from home'",
+          "Related to 'VPN Configuration Guide', which you viewed",
+          "Related to 'VPN Configuration Guide', which you viewed",
+          "Related to 'VPN Configuration Guide', which you viewed",
+          "Related to 'VPN Configuration Guide', which you viewed"
+        ],
+        "hits": [
+          1,
+          13,
+          17
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.75
+      }
+    ]
+  },
+  "human_judgment": {
+    "status": "rated",
+    "n_ratings": 40,
+    "mean_rating": 4.5,
+    "mean_per_rater": {
+      "rater_1": 5.0,
+      "rater_2": 4.0,
+      "rater_3": 5.0,
+      "rater_4": 4.0
+    }
+  }
+}

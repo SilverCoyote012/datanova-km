@@ -1,0 +1,612 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "mode_evaluated": "extractive",
+  "min_score": 0.25,
+  "counts": {
+    "questions": 28,
+    "answerable": 24,
+    "out_of_scope": 4,
+    "follow_up": 2
+  },
+  "note": "Expected documents and keywords were written by a person before running the chatbot. The threshold is examined on the same questions, so it is optimistic",
+  "metrics": {
+    "source_hit_rate": 1.0,
+    "top1_source_rate": 0.9583,
+    "answer_keyword_accuracy": 1.0,
+    "false_rejection_rate": 0.0,
+    "out_of_scope_rejection_rate": 1.0,
+    "mean_seconds": 0.0166,
+    "max_seconds": 0.0319
+  },
+  "threshold_analysis": [
+    {
+      "min_score": 0.05,
+      "answerable_rejected": 0.0,
+      "out_of_scope_rejected": 0.0
+    },
+    {
+      "min_score": 0.1,
+      "answerable_rejected": 0.0,
+      "out_of_scope_rejected": 0.5
+    },
+    {
+      "min_score": 0.15,
+      "answerable_rejected": 0.0,
+      "out_of_scope_rejected": 0.5
+    },
+    {
+      "min_score": 0.2,
+      "answerable_rejected": 0.0,
+      "out_of_scope_rejected": 1.0
+    },
+    {
+      "min_score": 0.25,
+      "answerable_rejected": 0.0,
+      "out_of_scope_rejected": 1.0
+    },
+    {
+      "min_score": 0.3,
+      "answerable_rejected": 0.0,
+      "out_of_scope_rejected": 1.0
+    },
+    {
+      "min_score": 0.35,
+      "answerable_rejected": 0.0833,
+      "out_of_scope_rejected": 1.0
+    },
+    {
+      "min_score": 0.4,
+      "answerable_rejected": 0.0833,
+      "out_of_scope_rejected": 1.0
+    },
+    {
+      "min_score": 0.45,
+      "answerable_rejected": 0.1667,
+      "out_of_scope_rejected": 1.0
+    },
+    {
+      "min_score": 0.5,
+      "answerable_rejected": 0.25,
+      "out_of_scope_rejected": 1.0
+    }
+  ],
+  "per_question": [
+    {
+      "question": "How long does a password need to be?",
+      "previous_question": null,
+      "expected_doc_id": 13,
+      "expected_keywords": [
+        "twelve"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        13,
+        24
+      ],
+      "answer": "According to the **Password Policy**: Passwords must have at least twelve characters and include letters, numbers and symbols. Passwords must be changed every ninety days and must not be reused.",
+      "seconds": 0.0149,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6427
+    },
+    {
+      "question": "How often do we have to change our passwords?",
+      "previous_question": null,
+      "expected_doc_id": 13,
+      "expected_keywords": [
+        "ninety"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        13,
+        24
+      ],
+      "answer": "According to the **Password Policy**: Passwords must be changed every ninety days and must not be reused.",
+      "seconds": 0.0148,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.5608
+    },
+    {
+      "question": "How quickly were the critical vulnerabilities patched?",
+      "previous_question": null,
+      "expected_doc_id": 16,
+      "expected_keywords": [
+        "48 hours"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        16
+      ],
+      "answer": "According to the **Quarterly Security Audit Report**: Critical vulnerabilities in the firewall and outdated servers were patched within 48 hours.",
+      "seconds": 0.0153,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6263
+    },
+    {
+      "question": "How often does the security team test data recovery?",
+      "previous_question": null,
+      "expected_doc_id": 18,
+      "expected_keywords": [
+        "once a month"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        18,
+        14,
+        16
+      ],
+      "answer": "According to the **Backup and Recovery Procedure**: The security team tests data recovery once a month.",
+      "seconds": 0.0171,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6201
+    },
+    {
+      "question": "How long are backups kept before they are deleted?",
+      "previous_question": null,
+      "expected_doc_id": 18,
+      "expected_keywords": [
+        "ninety days"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        18
+      ],
+      "answer": "According to the **Backup and Recovery Procedure**: Backups are kept for ninety days before they are deleted.",
+      "seconds": 0.0144,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6251
+    },
+    {
+      "question": "How many days per week can I work remotely?",
+      "previous_question": null,
+      "expected_doc_id": 1,
+      "expected_keywords": [
+        "three days"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        1,
+        4
+      ],
+      "answer": "According to the **Remote Work Policy**: Employees may work remotely up to three days per week with approval from their manager.",
+      "seconds": 0.0139,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.7122
+    },
+    {
+      "question": "After how long is an unsolved ticket escalated?",
+      "previous_question": null,
+      "expected_doc_id": 20,
+      "expected_keywords": [
+        "24 hours"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        20,
+        46,
+        43
+      ],
+      "answer": "According to the **Ticket Escalation Procedure**: If a ticket cannot be solved in 24 hours it is escalated to a senior support engineer. Critical tickets that affect many customers are escalated immediately.",
+      "seconds": 0.0319,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6483
+    },
+    {
+      "question": "How fast must a customer request get a first response?",
+      "previous_question": null,
+      "expected_doc_id": 23,
+      "expected_keywords": [
+        "four business hours"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        23,
+        21,
+        44
+      ],
+      "answer": "According to the **Customer Service Policy**: Every customer request must receive a first response within four business hours.",
+      "seconds": 0.0172,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6319
+    },
+    {
+      "question": "Who approves refunds?",
+      "previous_question": null,
+      "expected_doc_id": 23,
+      "expected_keywords": [
+        "support manager"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        23,
+        29
+      ],
+      "answer": "According to the **Customer Service Policy**: Refunds are approved only by the support manager.",
+      "seconds": 0.0142,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.4475
+    },
+    {
+      "question": "How many days after a trip do I have to submit my expense claim?",
+      "previous_question": null,
+      "expected_doc_id": 25,
+      "expected_keywords": [
+        "ten days"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        25,
+        4,
+        28
+      ],
+      "answer": "According to the **Travel Expense Policy**: Expense claims must be submitted to finance within ten days after the trip.",
+      "seconds": 0.0165,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6499
+    },
+    {
+      "question": "Purchases above what amount need approval from the finance manager?",
+      "previous_question": null,
+      "expected_doc_id": 29,
+      "expected_keywords": [
+        "20000"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        29,
+        28,
+        48
+      ],
+      "answer": "According to the **Purchase Approval Policy**: Purchases above 20000 pesos require approval from the finance manager. All purchases are registered in the accounting system.",
+      "seconds": 0.0173,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.7159
+    },
+    {
+      "question": "How many quotes do I need before buying something?",
+      "previous_question": null,
+      "expected_doc_id": 29,
+      "expected_keywords": [
+        "two quotes"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        29
+      ],
+      "answer": "According to the **Purchase Approval Policy**: Employees must request at least two quotes from different suppliers.",
+      "seconds": 0.0156,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.3494
+    },
+    {
+      "question": "How long do clients have to pay an invoice?",
+      "previous_question": null,
+      "expected_doc_id": 28,
+      "expected_keywords": [
+        "thirty days"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        28,
+        49,
+        48
+      ],
+      "answer": "According to the **Invoicing Procedure**: Finance issues an invoice to the client when a project milestone is delivered. Invoices include the tax information required by law and are sent by email. Payments are expected within thirty days.",
+      "seconds": 0.0161,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6213
+    },
+    {
+      "question": "What test coverage is required for new code?",
+      "previous_question": null,
+      "expected_doc_id": 36,
+      "expected_keywords": [
+        "80 percent"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        36,
+        9
+      ],
+      "answer": "According to the **Software Testing Policy**: Every new feature must include automated unit tests that cover at least 80 percent of the new code.",
+      "seconds": 0.0138,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.4824
+    },
+    {
+      "question": "How long does a reviewer have to comment on a pull request?",
+      "previous_question": null,
+      "expected_doc_id": 38,
+      "expected_keywords": [
+        "one business day"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        38,
+        9,
+        23
+      ],
+      "answer": "According to the **Code Review Procedure**: A reviewer checks readability, tests and possible security problems and leaves comments within one business day. The pull request is approved only when every comment is resolved and the pipeline passes.",
+      "seconds": 0.0234,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6993
+    },
+    {
+      "question": "What database does the application use?",
+      "previous_question": null,
+      "expected_doc_id": 12,
+      "expected_keywords": [
+        "PostgreSQL"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        12,
+        19,
+        50
+      ],
+      "answer": "According to the **Database Design Document**: The application uses a PostgreSQL relational database.",
+      "seconds": 0.0162,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.5418
+    },
+    {
+      "question": "In what format does the API return data?",
+      "previous_question": null,
+      "expected_doc_id": 7,
+      "expected_keywords": [
+        "JSON"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        7
+      ],
+      "answer": "According to the **REST API Documentation**: The API uses REST endpoints that return data in JSON format.",
+      "seconds": 0.0167,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.5753
+    },
+    {
+      "question": "How many years are electronic invoices stored?",
+      "previous_question": null,
+      "expected_doc_id": 49,
+      "expected_keywords": [
+        "five years"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        49,
+        28
+      ],
+      "answer": "According to the **Billing System Technical Documentation**: It connects to the tax authority service to certify each invoice and stores the XML and PDF files for five years. Invoices that fail are retried every hour and reported to the finance team.",
+      "seconds": 0.0142,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.5142
+    },
+    {
+      "question": "How long do we have to resolve a critical ticket?",
+      "previous_question": null,
+      "expected_doc_id": 43,
+      "expected_keywords": [
+        "8 hours"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        20,
+        43,
+        46
+      ],
+      "answer": "According to the **Service Level Agreement Policy**: Critical tickets are resolved within 8 hours and normal tickets within 3 business days.",
+      "seconds": 0.0169,
+      "source_hit": true,
+      "top1_source_hit": false,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.5012
+    },
+    {
+      "question": "On which day of the week are suppliers paid?",
+      "previous_question": null,
+      "expected_doc_id": 48,
+      "expected_keywords": [
+        "Friday"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        48,
+        47
+      ],
+      "answer": "According to the **Supplier Payment Manual**: Payments are made every Friday by bank transfer and registered in the accounting system.",
+      "seconds": 0.0232,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.4788
+    },
+    {
+      "question": "When must a lost company phone be reported?",
+      "previous_question": null,
+      "expected_doc_id": 42,
+      "expected_keywords": [
+        "same day"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        42,
+        22,
+        45
+      ],
+      "answer": "According to the **Device Security Manual**: Lost or stolen devices must be reported to the security team on the same day.",
+      "seconds": 0.0194,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.3139
+    },
+    {
+      "question": "Who helps a new employee during onboarding?",
+      "previous_question": null,
+      "expected_doc_id": 3,
+      "expected_keywords": [
+        "mentor"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        3,
+        44,
+        35
+      ],
+      "answer": "According to the **Onboarding Procedure**: New hires complete onboarding during their first two weeks. Human resources prepares the contract, the payroll registration and the welcome session. Each new employee is assigned a mentor from their team.",
+      "seconds": 0.0184,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6367
+    },
+    {
+      "question": "and how far in advance must I request them?",
+      "previous_question": "How many vacation days do new employees get?",
+      "expected_doc_id": 4,
+      "expected_keywords": [
+        "two weeks"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        4,
+        2,
+        1
+      ],
+      "answer": "According to the **Vacation and Leave Policy**: Vacation requests must be submitted to human resources at least two weeks in advance.",
+      "seconds": 0.0206,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.6904
+    },
+    {
+      "question": "does it require two-factor authentication?",
+      "previous_question": "How do I connect to the company network from home?",
+      "expected_doc_id": 40,
+      "expected_keywords": [
+        "two-factor"
+      ],
+      "mode": "extractive",
+      "source_ids": [
+        40,
+        13,
+        41
+      ],
+      "answer": "According to the **Password Policy**: Two-factor authentication is mandatory for all company accounts.",
+      "seconds": 0.0199,
+      "source_hit": true,
+      "top1_source_hit": true,
+      "keywords_found": true,
+      "rejected": false,
+      "best_search_score": 0.4431
+    },
+    {
+      "question": "Who won the last football World Cup?",
+      "previous_question": null,
+      "expected_doc_id": null,
+      "expected_keywords": [],
+      "mode": "no_answer",
+      "source_ids": [],
+      "answer": "I couldn't find this in DataNova's document repository. Try rephrasing your question or contact the area responsible.",
+      "seconds": 0.011,
+      "rejected": true,
+      "best_search_score": 0.0598
+    },
+    {
+      "question": "How do I cook rice?",
+      "previous_question": null,
+      "expected_doc_id": null,
+      "expected_keywords": [],
+      "mode": "no_answer",
+      "source_ids": [],
+      "answer": "I couldn't find this in DataNova's document repository. Try rephrasing your question or contact the area responsible.",
+      "seconds": 0.0104,
+      "rejected": true,
+      "best_search_score": 0.0749
+    },
+    {
+      "question": "What will the weather be tomorrow in Monterrey?",
+      "previous_question": null,
+      "expected_doc_id": null,
+      "expected_keywords": [],
+      "mode": "no_answer",
+      "source_ids": [],
+      "answer": "I couldn't find this in DataNova's document repository. Try rephrasing your question or contact the area responsible.",
+      "seconds": 0.0112,
+      "rejected": true,
+      "best_search_score": 0.1636
+    },
+    {
+      "question": "Can I bring my dog to the office?",
+      "previous_question": null,
+      "expected_doc_id": null,
+      "expected_keywords": [],
+      "mode": "no_answer",
+      "source_ids": [],
+      "answer": "I couldn't find this in DataNova's document repository. Try rephrasing your question or contact the area responsible.",
+      "seconds": 0.0112,
+      "rejected": true,
+      "best_search_score": 0.183
+    }
+  ]
+}

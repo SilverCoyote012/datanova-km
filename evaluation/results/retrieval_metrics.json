@@ -1,0 +1,1276 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "documents": 50,
+  "hybrid_embedding_weight_in_use": 0.7,
+  "default_min_score": 0.25,
+  "note": "The hybrid weight and the minimum score are chosen on the same 30 labeled queries used to report the metrics, so these numbers are optimistic for new queries.",
+  "methods_ranking_only": {
+    "tfidf": {
+      "precision_at_3": 0.3457,
+      "recall_at_3": 0.7346,
+      "mrr": 0.7392,
+      "hit_at_1": 0.6667
+    },
+    "embedding": {
+      "precision_at_3": 0.4444,
+      "recall_at_3": 0.9321,
+      "mrr": 0.9475,
+      "hit_at_1": 0.9259
+    },
+    "hybrid": {
+      "precision_at_3": 0.4444,
+      "recall_at_3": 0.9321,
+      "mrr": 0.929,
+      "hit_at_1": 0.8889
+    }
+  },
+  "methods_with_min_score_0.25": {
+    "tfidf": {
+      "precision_at_3": 0.2716,
+      "recall_at_3": 0.6049,
+      "mrr": 0.679,
+      "hit_at_1": 0.6296
+    },
+    "embedding": {
+      "precision_at_3": 0.4198,
+      "recall_at_3": 0.8951,
+      "mrr": 0.9383,
+      "hit_at_1": 0.9259
+    },
+    "hybrid": {
+      "precision_at_3": 0.4198,
+      "recall_at_3": 0.8951,
+      "mrr": 0.9198,
+      "hit_at_1": 0.8889
+    }
+  },
+  "hybrid_weight_sweep": [
+    {
+      "embedding_weight": 0.0,
+      "precision_at_3": 0.3457,
+      "recall_at_3": 0.7346,
+      "mrr": 0.7392,
+      "hit_at_1": 0.6667
+    },
+    {
+      "embedding_weight": 0.1,
+      "precision_at_3": 0.3827,
+      "recall_at_3": 0.784,
+      "mrr": 0.8263,
+      "hit_at_1": 0.7778
+    },
+    {
+      "embedding_weight": 0.2,
+      "precision_at_3": 0.3951,
+      "recall_at_3": 0.821,
+      "mrr": 0.8592,
+      "hit_at_1": 0.8148
+    },
+    {
+      "embedding_weight": 0.3,
+      "precision_at_3": 0.4074,
+      "recall_at_3": 0.8395,
+      "mrr": 0.8676,
+      "hit_at_1": 0.8148
+    },
+    {
+      "embedding_weight": 0.4,
+      "precision_at_3": 0.4444,
+      "recall_at_3": 0.9321,
+      "mrr": 0.8765,
+      "hit_at_1": 0.8148
+    },
+    {
+      "embedding_weight": 0.5,
+      "precision_at_3": 0.4444,
+      "recall_at_3": 0.9321,
+      "mrr": 0.9012,
+      "hit_at_1": 0.8519
+    },
+    {
+      "embedding_weight": 0.6,
+      "precision_at_3": 0.4444,
+      "recall_at_3": 0.9321,
+      "mrr": 0.929,
+      "hit_at_1": 0.8889
+    },
+    {
+      "embedding_weight": 0.7,
+      "precision_at_3": 0.4444,
+      "recall_at_3": 0.9321,
+      "mrr": 0.929,
+      "hit_at_1": 0.8889
+    },
+    {
+      "embedding_weight": 0.8,
+      "precision_at_3": 0.4444,
+      "recall_at_3": 0.9321,
+      "mrr": 0.929,
+      "hit_at_1": 0.8889
+    },
+    {
+      "embedding_weight": 0.9,
+      "precision_at_3": 0.4444,
+      "recall_at_3": 0.9321,
+      "mrr": 0.929,
+      "hit_at_1": 0.8889
+    },
+    {
+      "embedding_weight": 1.0,
+      "precision_at_3": 0.4444,
+      "recall_at_3": 0.9321,
+      "mrr": 0.9475,
+      "hit_at_1": 0.9259
+    }
+  ],
+  "threshold_analysis": {
+    "tfidf": [
+      {
+        "min_score": 0.05,
+        "precision_at_3": 0.3457,
+        "recall_at_3": 0.7346,
+        "mrr": 0.7392,
+        "hit_at_1": 0.6667,
+        "answerable_queries_with_no_results": 0.037,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.1,
+        "precision_at_3": 0.3457,
+        "recall_at_3": 0.7346,
+        "mrr": 0.7346,
+        "hit_at_1": 0.6667,
+        "answerable_queries_with_no_results": 0.037,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.15,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 0.716,
+        "mrr": 0.716,
+        "hit_at_1": 0.6667,
+        "answerable_queries_with_no_results": 0.0741,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.2,
+        "precision_at_3": 0.321,
+        "recall_at_3": 0.679,
+        "mrr": 0.679,
+        "hit_at_1": 0.6296,
+        "answerable_queries_with_no_results": 0.1852,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.25,
+        "precision_at_3": 0.2716,
+        "recall_at_3": 0.6049,
+        "mrr": 0.679,
+        "hit_at_1": 0.6296,
+        "answerable_queries_with_no_results": 0.2222,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.3,
+        "precision_at_3": 0.2469,
+        "recall_at_3": 0.5309,
+        "mrr": 0.6049,
+        "hit_at_1": 0.5556,
+        "answerable_queries_with_no_results": 0.2963,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.35,
+        "precision_at_3": 0.1728,
+        "recall_at_3": 0.3889,
+        "mrr": 0.463,
+        "hit_at_1": 0.4444,
+        "answerable_queries_with_no_results": 0.4444,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.4,
+        "precision_at_3": 0.1728,
+        "recall_at_3": 0.3889,
+        "mrr": 0.463,
+        "hit_at_1": 0.4444,
+        "answerable_queries_with_no_results": 0.4444,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.45,
+        "precision_at_3": 0.1481,
+        "recall_at_3": 0.3148,
+        "mrr": 0.3889,
+        "hit_at_1": 0.3704,
+        "answerable_queries_with_no_results": 0.5556,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.5,
+        "precision_at_3": 0.1358,
+        "recall_at_3": 0.3025,
+        "mrr": 0.3889,
+        "hit_at_1": 0.3704,
+        "answerable_queries_with_no_results": 0.5926,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.55,
+        "precision_at_3": 0.0988,
+        "recall_at_3": 0.2531,
+        "mrr": 0.2963,
+        "hit_at_1": 0.2963,
+        "answerable_queries_with_no_results": 0.7037,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.6,
+        "precision_at_3": 0.037,
+        "recall_at_3": 0.1111,
+        "mrr": 0.1111,
+        "hit_at_1": 0.1111,
+        "answerable_queries_with_no_results": 0.8889,
+        "no_answer_queries_rejected": 1.0
+      }
+    ],
+    "embedding": [
+      {
+        "min_score": 0.05,
+        "precision_at_3": 0.4444,
+        "recall_at_3": 0.9321,
+        "mrr": 0.9475,
+        "hit_at_1": 0.9259,
+        "answerable_queries_with_no_results": 0.0,
+        "no_answer_queries_rejected": 0.0
+      },
+      {
+        "min_score": 0.1,
+        "precision_at_3": 0.4444,
+        "recall_at_3": 0.9321,
+        "mrr": 0.9475,
+        "hit_at_1": 0.9259,
+        "answerable_queries_with_no_results": 0.0,
+        "no_answer_queries_rejected": 0.3333
+      },
+      {
+        "min_score": 0.15,
+        "precision_at_3": 0.4444,
+        "recall_at_3": 0.9321,
+        "mrr": 0.9475,
+        "hit_at_1": 0.9259,
+        "answerable_queries_with_no_results": 0.0,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.2,
+        "precision_at_3": 0.4321,
+        "recall_at_3": 0.9136,
+        "mrr": 0.9475,
+        "hit_at_1": 0.9259,
+        "answerable_queries_with_no_results": 0.0,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.25,
+        "precision_at_3": 0.4198,
+        "recall_at_3": 0.8951,
+        "mrr": 0.9383,
+        "hit_at_1": 0.9259,
+        "answerable_queries_with_no_results": 0.0,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.3,
+        "precision_at_3": 0.3951,
+        "recall_at_3": 0.8395,
+        "mrr": 0.9012,
+        "hit_at_1": 0.8889,
+        "answerable_queries_with_no_results": 0.037,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.35,
+        "precision_at_3": 0.3827,
+        "recall_at_3": 0.821,
+        "mrr": 0.9012,
+        "hit_at_1": 0.8889,
+        "answerable_queries_with_no_results": 0.037,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.4,
+        "precision_at_3": 0.3457,
+        "recall_at_3": 0.7654,
+        "mrr": 0.7901,
+        "hit_at_1": 0.7778,
+        "answerable_queries_with_no_results": 0.1852,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.45,
+        "precision_at_3": 0.3086,
+        "recall_at_3": 0.6728,
+        "mrr": 0.7407,
+        "hit_at_1": 0.7407,
+        "answerable_queries_with_no_results": 0.2222,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.5,
+        "precision_at_3": 0.2469,
+        "recall_at_3": 0.5309,
+        "mrr": 0.6296,
+        "hit_at_1": 0.6296,
+        "answerable_queries_with_no_results": 0.3333,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.55,
+        "precision_at_3": 0.1852,
+        "recall_at_3": 0.3889,
+        "mrr": 0.4815,
+        "hit_at_1": 0.4815,
+        "answerable_queries_with_no_results": 0.5185,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.6,
+        "precision_at_3": 0.1481,
+        "recall_at_3": 0.2778,
+        "mrr": 0.3704,
+        "hit_at_1": 0.3704,
+        "answerable_queries_with_no_results": 0.6296,
+        "no_answer_queries_rejected": 1.0
+      }
+    ],
+    "hybrid": [
+      {
+        "min_score": 0.05,
+        "precision_at_3": 0.4444,
+        "recall_at_3": 0.9321,
+        "mrr": 0.929,
+        "hit_at_1": 0.8889,
+        "answerable_queries_with_no_results": 0.0,
+        "no_answer_queries_rejected": 0.3333
+      },
+      {
+        "min_score": 0.1,
+        "precision_at_3": 0.4444,
+        "recall_at_3": 0.9321,
+        "mrr": 0.929,
+        "hit_at_1": 0.8889,
+        "answerable_queries_with_no_results": 0.0,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.15,
+        "precision_at_3": 0.4321,
+        "recall_at_3": 0.9136,
+        "mrr": 0.929,
+        "hit_at_1": 0.8889,
+        "answerable_queries_with_no_results": 0.0,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.2,
+        "precision_at_3": 0.4198,
+        "recall_at_3": 0.8951,
+        "mrr": 0.9198,
+        "hit_at_1": 0.8889,
+        "answerable_queries_with_no_results": 0.0,
+        "no_answer_queries_rejected": 0.6667
+      },
+      {
+        "min_score": 0.25,
+        "precision_at_3": 0.4198,
+        "recall_at_3": 0.8951,
+        "mrr": 0.9198,
+        "hit_at_1": 0.8889,
+        "answerable_queries_with_no_results": 0.0,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.3,
+        "precision_at_3": 0.358,
+        "recall_at_3": 0.784,
+        "mrr": 0.8086,
+        "hit_at_1": 0.7778,
+        "answerable_queries_with_no_results": 0.1481,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.35,
+        "precision_at_3": 0.3086,
+        "recall_at_3": 0.6728,
+        "mrr": 0.716,
+        "hit_at_1": 0.7037,
+        "answerable_queries_with_no_results": 0.2222,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.4,
+        "precision_at_3": 0.2593,
+        "recall_at_3": 0.5494,
+        "mrr": 0.6296,
+        "hit_at_1": 0.6296,
+        "answerable_queries_with_no_results": 0.2963,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.45,
+        "precision_at_3": 0.2469,
+        "recall_at_3": 0.5309,
+        "mrr": 0.6296,
+        "hit_at_1": 0.6296,
+        "answerable_queries_with_no_results": 0.2963,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.5,
+        "precision_at_3": 0.1975,
+        "recall_at_3": 0.4012,
+        "mrr": 0.5185,
+        "hit_at_1": 0.5185,
+        "answerable_queries_with_no_results": 0.4815,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.55,
+        "precision_at_3": 0.1605,
+        "recall_at_3": 0.358,
+        "mrr": 0.4444,
+        "hit_at_1": 0.4444,
+        "answerable_queries_with_no_results": 0.5556,
+        "no_answer_queries_rejected": 1.0
+      },
+      {
+        "min_score": 0.6,
+        "precision_at_3": 0.0864,
+        "recall_at_3": 0.1728,
+        "mrr": 0.2222,
+        "hit_at_1": 0.2222,
+        "answerable_queries_with_no_results": 0.7778,
+        "no_answer_queries_rejected": 1.0
+      }
+    ]
+  },
+  "per_query": [
+    {
+      "query": "How many vacation days do I get?",
+      "relevant_ids": [
+        2,
+        4
+      ],
+      "tfidf": {
+        "top3": [
+          4,
+          2,
+          28
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          4,
+          25,
+          2
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          4,
+          2,
+          25
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "What should I do if I receive a suspicious email?",
+      "relevant_ids": [
+        15
+      ],
+      "tfidf": {
+        "top3": [
+          15,
+          47,
+          46
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          15,
+          39,
+          22
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          15,
+          39,
+          22
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "How do we deploy the application with Docker?",
+      "relevant_ids": [
+        8
+      ],
+      "tfidf": {
+        "top3": [
+          8,
+          12,
+          33
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          8,
+          35,
+          37
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          8,
+          35,
+          37
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "When do I have to submit my travel expenses?",
+      "relevant_ids": [
+        25
+      ],
+      "tfidf": {
+        "top3": [
+          25,
+          26,
+          4
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          25,
+          26,
+          28
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          25,
+          26,
+          28
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "How long does support take to answer a customer ticket?",
+      "relevant_ids": [
+        20,
+        23,
+        43
+      ],
+      "tfidf": {
+        "top3": [
+          20,
+          22,
+          23
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          23,
+          21,
+          20
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          23,
+          20,
+          21
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "What is the process for code review?",
+      "relevant_ids": [
+        9,
+        38
+      ],
+      "tfidf": {
+        "top3": [
+          2,
+          9,
+          38
+        ],
+        "first_relevant_rank": 2
+      },
+      "embedding": {
+        "top3": [
+          38,
+          9,
+          11
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          38,
+          9,
+          11
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "How often are backups made?",
+      "relevant_ids": [
+        18
+      ],
+      "tfidf": {
+        "top3": [
+          18
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          18,
+          37,
+          49
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          18,
+          37,
+          49
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "How do I request remote work?",
+      "relevant_ids": [
+        1
+      ],
+      "tfidf": {
+        "top3": [
+          1,
+          2,
+          38
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          1,
+          22,
+          7
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          1,
+          22,
+          33
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "What are the steps to hire a new employee?",
+      "relevant_ids": [
+        6
+      ],
+      "tfidf": {
+        "top3": [
+          3,
+          2,
+          36
+        ],
+        "first_relevant_rank": null
+      },
+      "embedding": {
+        "top3": [
+          6,
+          3,
+          44
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          3,
+          6,
+          44
+        ],
+        "first_relevant_rank": 2
+      }
+    },
+    {
+      "query": "How are invoices issued to clients?",
+      "relevant_ids": [
+        28,
+        49
+      ],
+      "tfidf": {
+        "top3": [
+          28,
+          44,
+          49
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          28,
+          49,
+          48
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          28,
+          49,
+          48
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "holidays",
+      "relevant_ids": [
+        2,
+        4
+      ],
+      "tfidf": {
+        "top3": [],
+        "first_relevant_rank": null
+      },
+      "embedding": {
+        "top3": [
+          4,
+          25,
+          2
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          4,
+          25,
+          2
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "log in problems",
+      "relevant_ids": [
+        21,
+        24
+      ],
+      "tfidf": {
+        "top3": [
+          22,
+          21,
+          33
+        ],
+        "first_relevant_rank": 2
+      },
+      "embedding": {
+        "top3": [
+          24,
+          13,
+          21
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          24,
+          13,
+          21
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "money for flights",
+      "relevant_ids": [
+        25
+      ],
+      "tfidf": {
+        "top3": [
+          25
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          25,
+          46,
+          26
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          25,
+          46,
+          26
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "working from home",
+      "relevant_ids": [
+        1,
+        40
+      ],
+      "tfidf": {
+        "top3": [
+          1,
+          40,
+          32
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          1,
+          40,
+          31
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          1,
+          40,
+          31
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "what happens to access when someone leaves the company",
+      "relevant_ids": [
+        17
+      ],
+      "tfidf": {
+        "top3": [
+          17,
+          4,
+          1
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          17,
+          1,
+          2
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          17,
+          1,
+          2
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "lost laptop",
+      "relevant_ids": [
+        42
+      ],
+      "tfidf": {
+        "top3": [
+          42
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          42,
+          24,
+          21
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          42,
+          24,
+          21
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "fake emails that steal passwords",
+      "relevant_ids": [
+        15,
+        39
+      ],
+      "tfidf": {
+        "top3": [
+          15,
+          13,
+          24
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          15,
+          39,
+          13
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          15,
+          13,
+          39
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "automated tests before a release",
+      "relevant_ids": [
+        8,
+        36
+      ],
+      "tfidf": {
+        "top3": [
+          37,
+          36,
+          38
+        ],
+        "first_relevant_rank": 2
+      },
+      "embedding": {
+        "top3": [
+          36,
+          35,
+          38
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          36,
+          37,
+          35
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "training courses for employees",
+      "relevant_ids": [
+        5,
+        31,
+        34
+      ],
+      "tfidf": {
+        "top3": [
+          5,
+          31,
+          39
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          31,
+          5,
+          34
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          31,
+          5,
+          34
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "how much can I buy without approval",
+      "relevant_ids": [
+        29
+      ],
+      "tfidf": {
+        "top3": [
+          29,
+          23,
+          17
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          29,
+          26,
+          43
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          29,
+          26,
+          48
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "when do employees get paid",
+      "relevant_ids": [
+        47
+      ],
+      "tfidf": {
+        "top3": [
+          48,
+          2,
+          17
+        ],
+        "first_relevant_rank": null
+      },
+      "embedding": {
+        "top3": [
+          47,
+          4,
+          2
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          47,
+          2,
+          4
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "what uptime do we promise to clients",
+      "relevant_ids": [
+        43
+      ],
+      "tfidf": {
+        "top3": [
+          44,
+          45,
+          43
+        ],
+        "first_relevant_rank": 3
+      },
+      "embedding": {
+        "top3": [
+          44,
+          23,
+          43
+        ],
+        "first_relevant_rank": 3
+      },
+      "hybrid": {
+        "top3": [
+          44,
+          45,
+          43
+        ],
+        "first_relevant_rank": 3
+      }
+    },
+    {
+      "query": "do customers renew their subscription",
+      "relevant_ids": [
+        45
+      ],
+      "tfidf": {
+        "top3": [
+          45,
+          23,
+          21
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          45,
+          24,
+          23
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          45,
+          23,
+          24
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "how do new programmers set up their computer",
+      "relevant_ids": [
+        35
+      ],
+      "tfidf": {
+        "top3": [
+          35,
+          3,
+          5
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          35,
+          3,
+          44
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          35,
+          3,
+          44
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "how are suppliers paid",
+      "relevant_ids": [
+        48
+      ],
+      "tfidf": {
+        "top3": [
+          48,
+          29
+        ],
+        "first_relevant_rank": 1
+      },
+      "embedding": {
+        "top3": [
+          48,
+          47,
+          29
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          48,
+          29,
+          47
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "connect securely from outside the office",
+      "relevant_ids": [
+        40
+      ],
+      "tfidf": {
+        "top3": [
+          41,
+          32,
+          14
+        ],
+        "first_relevant_rank": 8
+      },
+      "embedding": {
+        "top3": [
+          40,
+          1,
+          17
+        ],
+        "first_relevant_rank": 1
+      },
+      "hybrid": {
+        "top3": [
+          40,
+          41,
+          1
+        ],
+        "first_relevant_rank": 1
+      }
+    },
+    {
+      "query": "our server was hacked what do we do",
+      "relevant_ids": [
+        14
+      ],
+      "tfidf": {
+        "top3": [
+          35,
+          18,
+          8
+        ],
+        "first_relevant_rank": null
+      },
+      "embedding": {
+        "top3": [
+          16,
+          18,
+          15
+        ],
+        "first_relevant_rank": 4
+      },
+      "hybrid": {
+        "top3": [
+          16,
+          18,
+          15
+        ],
+        "first_relevant_rank": 4
+      }
+    }
+  ],
+  "counts": {
+    "queries": 30,
+    "answerable": 27,
+    "no_answer": 3
+  }
+}
