@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#2F80ED"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6FA"
+textColor = "#1F2933"
+
+[server]
+# torch + the file watcher produce noisy errors on Streamlit Community Cloud
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false

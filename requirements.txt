@@ -1,10 +1,19 @@
+# DataNova Knowledge Hub - dependencies (tested with Python 3.12)
+# CPU-only PyTorch keeps the app small enough for Streamlit Community Cloud
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+
+# Data and classic machine learning (P1, P2)
 pandas>=2.0
+numpy>=1.24
 scikit-learn>=1.3
 nltk>=3.8
-# P1 (classification evaluation figures)
 matplotlib>=3.7
-# P1 optional: sentence-embeddings classifier (P2 also needs it)
-# sentence-transformers>=3.0
-# P2 (semantic search, embeddings, recommender)
-numpy>=1.24
+
+# Embeddings: semantic search, recommender, chatbot (P2, P3)
 sentence-transformers>=3.0
+
+# App, knowledge graph and deployment (P4)
+streamlit>=1.40
+networkx>=3.2
+pyvis>=0.3.2
