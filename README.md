@@ -1,75 +1,134 @@
-# DataNova Solutions – Knowledge Management Prototype
+# DataNova Knowledge Hub
 
-Prototype of a knowledge management system for **DataNova Solutions**, a fictional mid-sized software and IT services company. The system can:
+AI-powered knowledge management prototype for **DataNova Solutions**, a fictional mid-sized software and IT services company (~150 employees, five areas: Human Resources, Software Development, IT Security, Customer Support and Finance).
 
-1. **Classify documents automatically** into the five areas of the company (TF-IDF + Naive Bayes).
-2. **Search documents with natural language questions** (TF-IDF + cosine similarity).
+Final project of *Knowledge Management Systems and Technologies* (Universidad Tecmilenio). It integrates and expands the Phase I prototype (classification + TF-IDF search) into one deployed application.
 
-## Repository contents
+**Live app:** _TBD (Streamlit Community Cloud link)_
+**Repository:** https://github.com/SilverCoyote012/datanova-km
 
-| File | Description |
-|---|---|
-| `documents.csv` | Test set: 30 short documents (6 per category) with `id`, `title`, `doc_type`, `category`, `text` |
-| `classifier.py` | Automated document classification (Point 4) |
-| `semantic_search.py` | Basic semantic search (Point 5) |
-| `requirements.txt` | Python libraries needed |
-| `screenshots/` | Evidence of execution |
-| `docs/` | Knowledge lifecycle map and ontology of DataNova |
+## Features
 
-Categories: Human Resources, Software Development, IT Security, Customer Support, Finance.
-Document types: Policy, Manual, Procedure, Report, Technical documentation.
+| Component | What it does | Module |
+|---|---|---|
+| Automatic classification | Predicts the area of a new document with its confidence (TF-IDF + Logistic Regression, compared with Naive Bayes and SVM) | `km/classifier.py` |
+| Semantic search | Finds documents by meaning, not only by words: hybrid score = 0.7 embeddings + 0.3 TF-IDF, with a minimum score of 0.25 | `km/search.py`, `km/embeddings.py` |
+| Recommendation system | "Related documents" by content similarity and "Recommended for you" from the user's searches and opened documents | `km/recommender.py` |
+| Chatbot (RAG) | Answers questions only from DataNova's documents, cites its sources and says so when the answer is not in the repository | `km/chatbot.py` |
+| Knowledge graph | Interactive graph that expands the Phase I ontology: 50 documents, 13 concepts, cross-area relations and semantic similarity edges | `km/graph.py` |
+| Streamlit app | One interface with 7 pages: Home, Search, Document library, Classify, Chatbot, Knowledge graph, Evaluation | `app.py` |
+
+Phase I limitations and how they were fixed: only 30 documents → 50 documents with a `concept` column; TF-IDF did not match synonyms ("holidays" vs "vacation") → sentence embeddings; no minimum similarity → `min_score` threshold; components were separate scripts → one deployed app.
+
+## Architecture
+
+![Architecture](docs/architecture.png)
+
+- **Data:** `data/documents.csv` (50 documents) read through `km/data.py`; cached document embeddings in `data/doc_embeddings.npy`.
+- **AI services (`km/` package):** one embedding model (`sentence-transformers/all-MiniLM-L6-v2`, CPU) shared by search, recommender, chatbot and graph.
+- **Presentation:** `app.py` (Streamlit) only calls the public functions of each module; it keeps `query_history`, `viewed_ids` and `chat_history` in `st.session_state`.
+- **Deployment:** GitHub `main` → Streamlit Community Cloud → public URL.
+
+The editable diagram is `docs/architecture.excalidraw`. The expanded ontology is described in [`docs/ontology_v2.md`](docs/ontology_v2.md).
+
+## Repository structure
+
+```
+datanova-km/
+├── app.py                  Streamlit app (entry point)
+├── requirements.txt        dependencies (CPU-only PyTorch)
+├── .streamlit/config.toml  theme and server settings
+├── data/                   documents.csv, evaluation queries, cached embeddings
+├── km/                     data, classifier, embeddings, search, recommender, chatbot, graph
+├── scripts/                one command-line script per component
+├── evaluation/             evaluation scripts, usability test and results/ (JSON + PNG)
+├── phase1/                 original Phase I scripts (unchanged)
+├── docs/                   architecture, ontology, knowledge graph HTML, sections of the report
+└── screenshots/            evidence of execution
+```
 
 ## Installation
 
-Requires Python 3.9 or newer.
+Requires Python 3.10 or newer (the deployed app uses Python 3.12).
 
 ```bash
+git clone https://github.com/SilverCoyote012/datanova-km.git
+cd datanova-km
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+streamlit run app.py
 ```
 
-## Usage
+The first run downloads the embedding model (~90 MB) from Hugging Face.
 
-### Document classification
+## Command-line scripts
+
+Run them from the repository root.
 
 ```bash
-# Evaluate the model and classify 5 example documents
-python classifier.py
+# Classification
+python scripts/run_classifier.py --text "The security team found a virus on a laptop"
 
-# Classify your own text
-python classifier.py --text "The security team found a virus on a laptop and isolated it from the network"
+# Semantic search (methods: tfidf, embedding, hybrid)
+python scripts/run_search.py --query "How many holidays do I get?" --method hybrid --top 5
+python scripts/run_search.py --interactive
+
+# Recommendations
+python scripts/run_recommender.py --doc-id 13
+python scripts/run_recommender.py --history "vpn" "password" --viewed 13
+
+# Chatbot
+python scripts/run_chatbot.py --question "How many vacation days do new employees get?"
+python scripts/run_chatbot.py            # interactive mode
+
+# Knowledge graph -> docs/knowledge_graph.html + evaluation/results/graph_metrics.json
+python scripts/build_graph.py
+python scripts/build_graph.py --threshold 0.45 --highlight 13
 ```
 
-The script loads `documents.csv`, vectorizes the text with TF-IDF (English stop words removed), trains a Multinomial Naive Bayes model and evaluates it with 3-fold cross-validation repeated 10 times (~87% accuracy) and a 70/30 split. Then it trains with all 30 documents and predicts the category of new texts with a confidence percentage.
-
-### Semantic search
+## Evaluation
 
 ```bash
-# Run 5 example queries
-python semantic_search.py
-
-# Search with your own question (top 3 results by default)
-python semantic_search.py --query "How many vacation days do I get?"
-
-# Show more results
-python semantic_search.py --query "I forgot my password and cannot log in" --top 5
-
-# Interactive mode: type several questions, press Enter on an empty line to exit
-python semantic_search.py --interactive
+python evaluation/evaluate_classification.py
+python evaluation/evaluate_retrieval.py
+python evaluation/evaluate_chatbot.py
+python evaluation/usability/analyze_sus.py
+python scripts/build_graph.py
 ```
 
-How it works:
+Each script writes its results to `evaluation/results/`. Summary of the current results (taken from those JSON files):
 
-1. Each document (title + text) is turned into a TF-IDF vector. Words are lowercased, English stop words are removed and words are reduced to their root with the Porter stemmer (`deployed` → `deploy`, `passwords` → `password`).
-2. The query receives exactly the same treatment, using the same vocabulary.
-3. The cosine similarity between the query vector and every document vector is calculated (0 = nothing in common, 1 = identical).
-4. Documents are sorted by similarity and the top results are shown with their score, category and document type.
+| Component | Metric | Result |
+|---|---|---|
+| Classification (50 docs, stratified 5-fold CV ×10) | Accuracy / Precision / Recall / F1 (macro), TF-IDF + Logistic Regression | 0.886 / 0.908 / 0.886 / 0.876 |
+| | Phase I baseline (TF-IDF + Naive Bayes) on the same 50 docs | accuracy 0.840 |
+| Search (30 labeled queries, min score 0.25) | Precision@3 / Recall@3 / MRR / Hit@1, hybrid | 0.420 / 0.895 / 0.920 / 0.889 |
+| | Same metrics, TF-IDF (Phase I method) | 0.272 / 0.605 / 0.679 / 0.630 |
+| Recommendations, similar documents | Top-3 same area / same concept / coverage / diversity | 72.7% / 42.7% / 98% / 0.69 |
+| Recommendations, from history (6 simulated sessions) | Precision@5 / Recall@5 | 0.667 / 0.717 |
+| Recommendations, human judgment (4 raters, 40 ratings) | Mean relevance (1-5) | 4.5 |
+| Chatbot (28 questions, extractive mode) | Source hit rate / keyword accuracy / out-of-scope rejection | 100% / 100% / 100% |
+| Knowledge graph (threshold 0.5) | Nodes / edges / similarity edges | 74 / 193 / 15 |
+| Usability (SUS, real users) | SUS score, task success | TBD |
 
-Example:
+The search threshold and hybrid weight were tuned on the same labeled queries used to report them, so those numbers are optimistic (see `docs/sections/`).
 
-```
-Query: "How do we deploy the application with Docker?"
-  1. [0.543] Deployment Guide (#8, Software Development, Technical documentation)
-  2. [0.104] Database Design Document (#12, Software Development, Technical documentation)
-```
+## Limitations
 
-**Limitation:** TF-IDF only matches words, not meanings. A query with synonyms that do not appear in the documents (e.g. "holidays" instead of "vacation") returns no results. Word embeddings or sentence transformers would solve this in a future version.
+- 50 short synthetic documents; real repositories are larger and messier.
+- The chatbot is extractive by default (no language model), so answers reuse the documents' sentences.
+- No authentication or per-area permissions; anyone with the link can use the app.
+- Streamlit Community Cloud sleeps after inactivity, so the first visit can take a minute to wake up.
+
+## Team
+
+| Role | Member |
+|---|---|
+| Person 1: data, classification, usability, technical document | _TBD_ |
+| Person 2: semantic search and recommendation system | _TBD_ |
+| Person 3: chatbot and executive presentation | _TBD_ |
+| Person 4: knowledge graph, Streamlit app, deployment, repository | Juan Humberto Espinoza Arciva |
+
+Team: Ricardo Rubén Amaro Vázquez, Jorge Eliud Marroquín López, Juan Humberto Espinoza Arciva, Edson Alfonso González Vela.
+Professor: Jesús Clemente Chio Rodríguez.
