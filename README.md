@@ -116,7 +116,7 @@ Each script writes its results to `evaluation/results/`. Summary of the current 
 | Recommendations, human judgment (4 raters, 40 ratings) | Mean relevance (1-5) | 4.5 |
 | Chatbot (28 questions, extractive mode) | Source hit rate / keyword accuracy / out-of-scope rejection | 100% / 100% / 100% |
 | Knowledge graph (threshold 0.5) | Nodes / edges / similarity edges | 74 / 193 / 15 |
-| Usability (SUS, real users) | SUS score, task success | TBD |
+| Usability (SUS, real users) | SUS score, task success | Not applied (test designed in `evaluation/usability/`, see Limitations) |
 
 The search threshold and hybrid weight were tuned on the same labeled queries used to report them, so those numbers are optimistic (see `docs/sections/`).
 
@@ -124,6 +124,7 @@ The search threshold and hybrid weight were tuned on the same labeled queries us
 
 - 50 short synthetic documents; real repositories are larger and messier.
 - The chatbot is extractive by default (no language model), so answers reuse the documents' sentences.
+- The usability test (SUS + 5 tasks) was designed but not applied with real users, so there is no usability score.
 - No authentication or per-area permissions; anyone with the link can use the app.
 - Streamlit Community Cloud sleeps after inactivity, so the first visit can take a minute to wake up.
 
@@ -131,9 +132,9 @@ The search threshold and hybrid weight were tuned on the same labeled queries us
 
 | Role | Member |
 |---|---|
-| Person 1: data, classification, usability, technical document | _TBD_ |
-| Person 2: semantic search and recommendation system | _TBD_ |
-| Person 3: chatbot and executive presentation | _TBD_ |
+| Person 1: data, classification, usability, technical document | Ricardo Rubén Amaro Vázquez |
+| Person 2: semantic search and recommendation system | Edson Alfonso González Vela |
+| Person 3: chatbot and executive presentation | Jorge Eliud Marroquín López |
 | Person 4: knowledge graph, Streamlit app, deployment, repository | Juan Humberto Espinoza Arciva |
 
 Team: Ricardo Rubén Amaro Vázquez, Jorge Eliud Marroquín López, Juan Humberto Espinoza Arciva, Edson Alfonso González Vela.
