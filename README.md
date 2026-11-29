@@ -7,6 +7,12 @@ Final project of *Knowledge Management Systems and Technologies* (Universidad Te
 **Live app:** https://datanova-km.streamlit.app
 **Repository:** https://github.com/SilverCoyote012/datanova-km
 
+## Deliverables
+
+- Deployed prototype: https://datanova-km.streamlit.app
+- Technical document: [`docs/technical_document.pdf`](docs/technical_document.pdf)
+- Executive presentation: [`docs/executive_presentation.pdf`](docs/executive_presentation.pdf) (editable: `docs/executive_presentation.pptx`)
+
 ## Features
 
 | Component | What it does | Module |
