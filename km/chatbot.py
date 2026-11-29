@@ -196,8 +196,11 @@ def answer(question, chat_history=None, top_k=3):
     if not relevant:
         return {"answer": NO_ANSWER_TEXT, "sources": [], "mode": "no_answer"}
 
-    # Generate
-    chosen = _select_sentences(query, relevant)
+    # Generate. For a follow-up question the documents come from the joined query,
+    # but the sentences are chosen with the new question alone; otherwise the
+    # previous question dominates and the previous answer is repeated.
+    sentence_query = question if query != question else query
+    chosen = _select_sentences(sentence_query, relevant)
     sources = [{"id": r["id"], "title": r["title"], "score": round(r["score"], 4)}
                for r in relevant]
     return {"answer": _compose(chosen, relevant), "sources": sources, "mode": "extractive"}

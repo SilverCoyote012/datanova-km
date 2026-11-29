@@ -15,8 +15,8 @@
     "answer_keyword_accuracy": 1.0,
     "false_rejection_rate": 0.0,
     "out_of_scope_rejection_rate": 1.0,
-    "mean_seconds": 0.0878,
-    "max_seconds": 0.1075
+    "mean_seconds": 0.0166,
+    "max_seconds": 0.0319
   },
   "threshold_analysis": [
     {
@@ -84,7 +84,7 @@
         24
       ],
       "answer": "According to the **Password Policy**: Passwords must have at least twelve characters and include letters, numbers and symbols. Passwords must be changed every ninety days and must not be reused.",
-      "seconds": 0.1045,
+      "seconds": 0.0149,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -104,7 +104,7 @@
         24
       ],
       "answer": "According to the **Password Policy**: Passwords must be changed every ninety days and must not be reused.",
-      "seconds": 0.0891,
+      "seconds": 0.0148,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -123,7 +123,7 @@
         16
       ],
       "answer": "According to the **Quarterly Security Audit Report**: Critical vulnerabilities in the firewall and outdated servers were patched within 48 hours.",
-      "seconds": 0.0937,
+      "seconds": 0.0153,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -144,7 +144,7 @@
         16
       ],
       "answer": "According to the **Backup and Recovery Procedure**: The security team tests data recovery once a month.",
-      "seconds": 0.0899,
+      "seconds": 0.0171,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -163,7 +163,7 @@
         18
       ],
       "answer": "According to the **Backup and Recovery Procedure**: Backups are kept for ninety days before they are deleted.",
-      "seconds": 0.0966,
+      "seconds": 0.0144,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -183,7 +183,7 @@
         4
       ],
       "answer": "According to the **Remote Work Policy**: Employees may work remotely up to three days per week with approval from their manager.",
-      "seconds": 0.0913,
+      "seconds": 0.0139,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -204,7 +204,7 @@
         43
       ],
       "answer": "According to the **Ticket Escalation Procedure**: If a ticket cannot be solved in 24 hours it is escalated to a senior support engineer. Critical tickets that affect many customers are escalated immediately.",
-      "seconds": 0.0907,
+      "seconds": 0.0319,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -225,7 +225,7 @@
         44
       ],
       "answer": "According to the **Customer Service Policy**: Every customer request must receive a first response within four business hours.",
-      "seconds": 0.0909,
+      "seconds": 0.0172,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -245,7 +245,7 @@
         29
       ],
       "answer": "According to the **Customer Service Policy**: Refunds are approved only by the support manager.",
-      "seconds": 0.0878,
+      "seconds": 0.0142,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -266,7 +266,7 @@
         28
       ],
       "answer": "According to the **Travel Expense Policy**: Expense claims must be submitted to finance within ten days after the trip.",
-      "seconds": 0.0949,
+      "seconds": 0.0165,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -287,7 +287,7 @@
         48
       ],
       "answer": "According to the **Purchase Approval Policy**: Purchases above 20000 pesos require approval from the finance manager. All purchases are registered in the accounting system.",
-      "seconds": 0.09,
+      "seconds": 0.0173,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -306,7 +306,7 @@
         29
       ],
       "answer": "According to the **Purchase Approval Policy**: Employees must request at least two quotes from different suppliers.",
-      "seconds": 0.0972,
+      "seconds": 0.0156,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -327,7 +327,7 @@
         48
       ],
       "answer": "According to the **Invoicing Procedure**: Finance issues an invoice to the client when a project milestone is delivered. Invoices include the tax information required by law and are sent by email. Payments are expected within thirty days.",
-      "seconds": 0.094,
+      "seconds": 0.0161,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -347,7 +347,7 @@
         9
       ],
       "answer": "According to the **Software Testing Policy**: Every new feature must include automated unit tests that cover at least 80 percent of the new code.",
-      "seconds": 0.0954,
+      "seconds": 0.0138,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -368,7 +368,7 @@
         23
       ],
       "answer": "According to the **Code Review Procedure**: A reviewer checks readability, tests and possible security problems and leaves comments within one business day. The pull request is approved only when every comment is resolved and the pipeline passes.",
-      "seconds": 0.0997,
+      "seconds": 0.0234,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -389,7 +389,7 @@
         50
       ],
       "answer": "According to the **Database Design Document**: The application uses a PostgreSQL relational database.",
-      "seconds": 0.09,
+      "seconds": 0.0162,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -408,7 +408,7 @@
         7
       ],
       "answer": "According to the **REST API Documentation**: The API uses REST endpoints that return data in JSON format.",
-      "seconds": 0.09,
+      "seconds": 0.0167,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -428,7 +428,7 @@
         28
       ],
       "answer": "According to the **Billing System Technical Documentation**: It connects to the tax authority service to certify each invoice and stores the XML and PDF files for five years. Invoices that fail are retried every hour and reported to the finance team.",
-      "seconds": 0.0906,
+      "seconds": 0.0142,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -449,7 +449,7 @@
         46
       ],
       "answer": "According to the **Service Level Agreement Policy**: Critical tickets are resolved within 8 hours and normal tickets within 3 business days.",
-      "seconds": 0.0903,
+      "seconds": 0.0169,
       "source_hit": true,
       "top1_source_hit": false,
       "keywords_found": true,
@@ -469,7 +469,7 @@
         47
       ],
       "answer": "According to the **Supplier Payment Manual**: Payments are made every Friday by bank transfer and registered in the accounting system.",
-      "seconds": 0.0936,
+      "seconds": 0.0232,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -490,7 +490,7 @@
         45
       ],
       "answer": "According to the **Device Security Manual**: Lost or stolen devices must be reported to the security team on the same day.",
-      "seconds": 0.0907,
+      "seconds": 0.0194,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -511,7 +511,7 @@
         35
       ],
       "answer": "According to the **Onboarding Procedure**: New hires complete onboarding during their first two weeks. Human resources prepares the contract, the payroll registration and the welcome session. Each new employee is assigned a mentor from their team.",
-      "seconds": 0.0901,
+      "seconds": 0.0184,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -531,8 +531,8 @@
         2,
         1
       ],
-      "answer": "According to the **Vacation and Leave Policy**: Employees receive twelve vacation days in their first year, increasing with seniority. Vacation requests must be submitted to human resources at least two weeks in advance.",
-      "seconds": 0.1043,
+      "answer": "According to the **Vacation and Leave Policy**: Vacation requests must be submitted to human resources at least two weeks in advance.",
+      "seconds": 0.0206,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -553,7 +553,7 @@
         41
       ],
       "answer": "According to the **Password Policy**: Two-factor authentication is mandatory for all company accounts.",
-      "seconds": 0.1075,
+      "seconds": 0.0199,
       "source_hit": true,
       "top1_source_hit": true,
       "keywords_found": true,
@@ -568,7 +568,7 @@
       "mode": "no_answer",
       "source_ids": [],
       "answer": "I couldn't find this in DataNova's document repository. Try rephrasing your question or contact the area responsible.",
-      "seconds": 0.0492,
+      "seconds": 0.011,
       "rejected": true,
       "best_search_score": 0.0598
     },
@@ -580,7 +580,7 @@
       "mode": "no_answer",
       "source_ids": [],
       "answer": "I couldn't find this in DataNova's document repository. Try rephrasing your question or contact the area responsible.",
-      "seconds": 0.0577,
+      "seconds": 0.0104,
       "rejected": true,
       "best_search_score": 0.0749
     },
@@ -592,7 +592,7 @@
       "mode": "no_answer",
       "source_ids": [],
       "answer": "I couldn't find this in DataNova's document repository. Try rephrasing your question or contact the area responsible.",
-      "seconds": 0.05,
+      "seconds": 0.0112,
       "rejected": true,
       "best_search_score": 0.1636
     },
@@ -604,7 +604,7 @@
       "mode": "no_answer",
       "source_ids": [],
       "answer": "I couldn't find this in DataNova's document repository. Try rephrasing your question or contact the area responsible.",
-      "seconds": 0.0482,
+      "seconds": 0.0112,
       "rejected": true,
       "best_search_score": 0.183
     }

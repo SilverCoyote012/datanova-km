@@ -11,7 +11,7 @@ Final project of *Knowledge Management Systems and Technologies* (Universidad Te
 
 | Component | What it does | Module |
 |---|---|---|
-| Automatic classification | Predicts the area of a new document with its confidence (TF-IDF + Logistic Regression, compared with Naive Bayes and SVM) | `km/classifier.py` |
+| Automatic classification | Predicts the area of a new document with its confidence (sentence embeddings + Logistic Regression, compared with TF-IDF + Naive Bayes, Logistic Regression and SVM) | `km/classifier.py` |
 | Semantic search | Finds documents by meaning, not only by words: hybrid score = 0.7 embeddings + 0.3 TF-IDF, with a minimum score of 0.25 | `km/search.py`, `km/embeddings.py` |
 | Recommendation system | "Related documents" by content similarity and "Recommended for you" from the user's searches and opened documents | `km/recommender.py` |
 | Chatbot (RAG) | Answers questions only from DataNova's documents, cites its sources and says so when the answer is not in the repository | `km/chatbot.py` |
@@ -101,7 +101,7 @@ Each script writes its results to `evaluation/results/`. Summary of the current 
 
 | Component | Metric | Result |
 |---|---|---|
-| Classification (50 docs, stratified 5-fold CV ×10) | Accuracy / Precision / Recall / F1 (macro), TF-IDF + Logistic Regression | 0.886 / 0.908 / 0.886 / 0.876 |
+| Classification (50 docs, stratified 5-fold CV ×10) | Accuracy / Precision / Recall / F1 (macro), embeddings + Logistic Regression (selected) | 0.912 / 0.925 / 0.912 / 0.903 |
 | | Phase I baseline (TF-IDF + Naive Bayes) on the same 50 docs | accuracy 0.840 |
 | Search (30 labeled queries, min score 0.25) | Precision@3 / Recall@3 / MRR / Hit@1, hybrid | 0.420 / 0.895 / 0.920 / 0.889 |
 | | Same metrics, TF-IDF (Phase I method) | 0.272 / 0.605 / 0.679 / 0.630 |

@@ -28,7 +28,7 @@ answer(question, chat_history=None, top_k=3)
 
 ### 2.1 Step 1: receive the question
 
-- **Follow-up questions.** People often ask things like "and how far in advance must I request them?", which only make sense together with the previous question. The chatbot treats a question as a follow-up when it is very short (3 words or fewer), when it starts with "and", "also", "what about" or "how about", or when it uses a pronoun such as "it" or "them". In those cases it joins the new question with the previous one before searching.
+- **Follow-up questions.** People often ask things like "and how far in advance must I request them?", which only make sense together with the previous question. The chatbot treats a question as a follow-up when it is very short (3 words or fewer), when it starts with "and", "also", "what about" or "how about", or when it uses a pronoun such as "it" or "them". In those cases it joins the new question with the previous one to find the documents, but it chooses the answer sentences with the new question alone; otherwise the previous question dominates and the chatbot repeats its previous answer (for example, "and how many weeks in advance?" now returns the two-weeks rule instead of repeating the twelve vacation days).
 - **Small talk.** Greetings, "help", "what can you do" and "thanks" get a fixed reply that explains what the assistant can do. These messages do not search the documents.
 
 ### 2.2 Step 2: retrieve the documents
@@ -104,7 +104,7 @@ The script also checks what would happen with other minimum scores, to see if 0.
 | Answer accuracy (keywords) | **100%** (24 of 24) |
 | False rejection rate | **0%** (0 of 24) |
 | Out-of-scope rejection rate | **100%** (4 of 4) |
-| Response time | **0.088 s** on average, 0.108 s at most |
+| Response time | **0.017 s** on average, 0.032 s at most |
 
 Chart: `evaluation/results/chatbot_metrics.png`. The very first question after starting the program takes a few seconds longer, because that is when the embedding model is loaded.
 
@@ -162,7 +162,7 @@ python evaluation/evaluate_chatbot.py
 
 **Slide 10: Metrics (chatbot row)**
 
-28 questions (24 answerable, 4 out of scope): the right document appeared in the sources 100% of the time, the answer contained the requested fact 100% of the time, the right document was first 95.8% of the time, all 4 out-of-scope questions were rejected, and each answer took 0.088 s. Note: a small set of questions written by the team, so the results are optimistic.
+28 questions (24 answerable, 4 out of scope): the right document appeared in the sources 100% of the time, the answer contained the requested fact 100% of the time, the right document was first 95.8% of the time, all 4 out-of-scope questions were rejected, and each answer took 0.017 s on average. Note: a small set of questions written by the team, so the results are optimistic.
 
 ## References
 
