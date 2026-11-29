@@ -1,0 +1,31 @@
+query,relevant_ids
+How many vacation days do I get?,4;2
+What should I do if I receive a suspicious email?,15
+How do we deploy the application with Docker?,8
+When do I have to submit my travel expenses?,25
+How long does support take to answer a customer ticket?,23;43;20
+What is the process for code review?,38;9
+How often are backups made?,18
+How do I request remote work?,1
+What are the steps to hire a new employee?,6
+How are invoices issued to clients?,28;49
+holidays,4;2
+log in problems,24;21
+money for flights,25
+working from home,1;40
+what happens to access when someone leaves the company,17
+lost laptop,42
+fake emails that steal passwords,15;39
+automated tests before a release,36;8
+training courses for employees,31;5;34
+how much can I buy without approval,29
+when do employees get paid,47
+what uptime do we promise to clients,43
+do customers renew their subscription,45
+how do new programmers set up their computer,35
+how are suppliers paid,48
+connect securely from outside the office,40
+our server was hacked what do we do,14
+What is the capital of France?,
+best pizza recipe,
+how to request a company car,
