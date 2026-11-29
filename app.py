@@ -552,11 +552,19 @@ def page_evaluation():
 
     with tabs[5]:
         data = load_result("usability_metrics.json")
-        if not data:
-            st.info("Not available yet. The usability test (SUS) is applied to real users "
-                    "with this deployed app; then run `python evaluation/usability/analyze_sus.py`.")
-        else:
+        if data:
             st.json(data)
+        else:
+            st.info("The SUS test with real users has not been applied. Below is a simulated "
+                    "persona-based walkthrough (estimates, not real users).")
+            sim = load_result("usability_persona_metrics.json")
+            if sim:
+                col1, col2 = st.columns(2)
+                col1.metric("Estimated SUS (5 personas)", f"{sim['sus_estimate']['mean']:.1f} / 100")
+                col2.metric("Estimated task success", f"{sim['overall_task_success_estimate']:.0%}")
+                st.dataframe(pd.DataFrame(sim["sus_estimate"]["per_persona"].items(),
+                                          columns=["persona", "SUS estimate"]), hide_index=True)
+                st.caption("Method and problems found: evaluation/usability/persona_walkthrough.md")
 
 
 # ---------------------------------------------------------------------------

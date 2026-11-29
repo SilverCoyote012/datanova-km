@@ -99,7 +99,8 @@ python scripts/build_graph.py --threshold 0.45 --highlight 13
 python evaluation/evaluate_classification.py
 python evaluation/evaluate_retrieval.py
 python evaluation/evaluate_chatbot.py
-python evaluation/usability/analyze_sus.py
+python evaluation/usability/analyze_sus.py        # real users (needs sus_responses.csv)
+python evaluation/usability/analyze_personas.py   # simulated personas
 python scripts/build_graph.py
 ```
 
@@ -116,7 +117,8 @@ Each script writes its results to `evaluation/results/`. Summary of the current 
 | Recommendations, human judgment (4 raters, 40 ratings) | Mean relevance (1-5) | 4.5 |
 | Chatbot (28 questions, extractive mode) | Source hit rate / keyword accuracy / out-of-scope rejection | 100% / 100% / 100% |
 | Knowledge graph (threshold 0.5) | Nodes / edges / similarity edges | 74 / 193 / 15 |
-| Usability (SUS, real users) | SUS score, task success | Not applied (test designed in `evaluation/usability/`, see Limitations) |
+| Usability, simulated (5 personas, cognitive walkthrough) | Estimated SUS / estimated task success | 72.5 (Good) / 92% |
+| Usability, real users (SUS) | SUS score, task success | Not applied (see Limitations) |
 
 The search threshold and hybrid weight were tuned on the same labeled queries used to report them, so those numbers are optimistic (see `docs/sections/`).
 
@@ -124,7 +126,7 @@ The search threshold and hybrid weight were tuned on the same labeled queries us
 
 - 50 short synthetic documents; real repositories are larger and messier.
 - The chatbot is extractive by default (no language model), so answers reuse the documents' sentences.
-- The usability test (SUS + 5 tasks) was designed but not applied with real users, so there is no usability score.
+- The SUS test with real users was designed but not applied. Usability was estimated with a simulated persona-based walkthrough (`evaluation/usability/persona_walkthrough.md`); its score is an estimate, not a measurement.
 - No authentication or per-area permissions; anyone with the link can use the app.
 - Streamlit Community Cloud sleeps after inactivity, so the first visit can take a minute to wake up.
 
